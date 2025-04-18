@@ -1,12 +1,22 @@
+/**
+ * Tailwind CSS-konfigurationsfil.
+ * Definierar vilka filer Tailwind ska scanna samt anpassar teman och plugins.
+ *
+ * @file tailwind.config.js
+ * @author Fatima Alkashaf <fa223ns@student.lnu.se>
+ * @version 1.0.0
+ */
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './src/views/**/*.ejs',
-    './public/js/**/*.js'
+    './src/views/**/*.ejs', // Inkluderar alla EJS-filer i views mappen
+    './public/js/**/*.js' // Inkluderar alla JavaScript-filer i public/js
   ],
   theme: {
     extend: {
       colors: {
+        // Anpassad blå färgskala
         blue: {
           50: '#eef5ff',
           100: '#d9e9ff',
@@ -22,11 +32,11 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif']
+        sans: ['Inter', 'system-ui', 'sans-serif'] // Standard sans-serif-typsnitt
       }
     }
   },
   plugins: [
-    require('@tailwindcss/typography')
+    require('@tailwindcss/typography') // Lägger till typografi-plugin för bättre textstil
   ]
 }

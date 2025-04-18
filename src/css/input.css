@@ -1,0 +1,63 @@
+/**
+ * Grundläggande Tailwind CSS-konfiguration och anpassad stil för webbplatsens UI-komponenter.
+ *
+ * @file input.css
+ * @author Fatima Alkashaf <fa223ns@student.lnu.se>
+ * @version 1.0.0
+ */
+
+/* Importerar grundläggande Tailwind-lager */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Anpassad basstil som appliceras utöver Tailwind */
+@layer base {
+    html {
+        scroll-behavior: smooth; /* Sidor scrollas mjukt vid ankar-navigering */
+    }
+
+    body {
+        @apply text-gray-800; /* Standard textfärg för hela sidan */
+    }
+
+    h1, h2, h3, h4, h5, h6 { 
+        @apply font-semibold; /* Alla rubriker får semibold vikt */
+    }
+}
+
+@layer components {
+    /* Anpassade knappar och komponenter */
+    .btn {
+        @apply py-2 px-4 rounded-md transition; /* Grundstil för knapppar: padding, rundade hörn, smidig övergång */
+    }
+
+    .btn-primary {
+        @apply bg-blue-600 text-white hover:bg-blue-700; /* Primär knapp: blå bakgrund, vit text, mörkare vid hover */
+    }
+
+    .btn-secondary {
+        @apply bg-gray-600 text-white hover:bg-gray-700; /* Sekundär knapp: grå bakgrund, vit text, mörkare vid hover */
+    }
+
+    .section {
+        @apply py-12; /* Sektioner får vertikal padding */
+    }
+
+    .container {
+        @apply mx-auto px-4; /* Centrerar innehållet horisontellt och lägger till horisontell padding */
+    }
+
+    .form-input {
+        @apply w-full border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none;
+        /* Standard stil för formulärfält: full bredd, kant, rundning, padding, fokusring */
+    }
+
+    .form-label {
+        @apply block text-gray-700 mb-1; /* Etiketter: blockelement, grå text, liten marginal nedåt */
+    }
+
+    .form-group {
+        @apply mb-4; /* Marginal mellan formulärfält */
+    }
+}
