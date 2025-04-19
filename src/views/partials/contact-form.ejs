@@ -1,0 +1,72 @@
+<div class="bg-white rounded-lg shadow-md p-6 w-full max-w-lg mx-auto">
+    <h3 class="text-xl font-semibold mb-4">Kontakta oss</h3>
+
+    <% if (typeof formSuccess !=='undefined' ) { %>
+        <div class="mb-4 p-4 bg-green-100 text-green-700 rounded-md">
+            <%= formSuccess %>
+        </div>
+        <% } %>
+
+            <% if (typeof formErrors !=='undefined' && formErrors.length> 0) { %>
+                <div class="mb-4 p-4 bg-red-100 text-red-700 rounded-md">
+                    <ul class="list-disc list-inside">
+                        <% formErrors.forEach(error=> { %>
+                            <li>
+                                <% error %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <form action="/kontakt" method="POST" id="contactForm">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 mb-1">Namn *</label>
+                            <input type="text" id="name" name="name" class="w-full border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none" required value="<%= typeof formData !== 'undefined' ? formData.name || '' : '' %>">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 mb-1">E-post *</label>
+                            <input type="email" id="email" name="email" class="w-full border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none" required value="<%= typeof formData !== 'undefined' ? formData.email || '' : '' %>">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="subject" class="block text-gray-700 mb-1">Ämne *</label>
+                            <input type="text" id="subject" name="subject" class="w-full border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none" required value="<%= typeof formData !== 'undefined' ? formData.subject || '' : '' %>">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 mb-1">Meddelande *</label>
+                            <textarea id="message" name="message" rows="4" class="w-full border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none" required><%= typeof formData !== 'undefined' ? formData.message || '' : '' %></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="captcha" class="block text-gray-700 mb-1">CAPTCHA *</label>
+                            <div class="flex">
+                                <div class="bg-gray-200 p-2 mr-2 font-mono text-gray-600 rounded-md">
+                                    <%= typeof captchaQuestion !=='undefined' ? captchaQuestion : '1 + 2 = ?' %>
+                                </div>
+                                <input type="text" id="captcha" name="captcha" class="w-16 border rounded-md p-2 focus:ring focus:ring-blue-300 focus:outline-none" required value="<%= typeof formData !== 'undefined' ? formData.name || '' : '' %>">
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Svara på frågan ovan för att verifiera att du inte är en robot.</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="flex items-start">
+                                <input type="checkbox" name="gdprConsent" class="mt-1 mr-2" required <%=typeof formData !=='undefined' && formData.gdprConsent ? 'checked' : '' %>
+                                >
+                                <span class="text-sm text-gray-600">
+                                    Jag godkänner att mina uppgifter lagras i enlighet med
+                                    <a href="/gdpr" class="text-blue-600 hover:underline">integritetspolicyn</a>. *
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="mt-6">
+                            <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition w-full">
+
+                                Skicka meddelande
+                            </button>
+                        </div>
+                    </form>
+</div>

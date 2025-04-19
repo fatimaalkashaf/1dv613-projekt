@@ -6,6 +6,8 @@
  * @version 1.0.0
  */
 
+'use strict'
+
 /**
  * Validerar en e-postadress med hjälp av regex.
  *

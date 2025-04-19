@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ingelstad Bil- och Båtvårdcenter erbjuder professionell handtvätt och rekonditionering för bilar, båtar och andra fordon i den lilla tätorten Ingelstad som ligger cirka 15km söder om Växjö.">
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <header class="bg-blue-800 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <a href="/" class="font-bold text-xl flex items-center">
+                        <span class="text-2xl mr-2">🧽</span>
+                        <span>Ingelstad Bil- och Båtvårdcenter</span>
+                    </a>
+                </div>
+                <nav>
+                    <ul class="flex flex-wrap">
+                        <li class="mr-6 mb-2 md:mb-0">
+                            <a href="/" class="<%= activeNav === 'home' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Hem</a>
+                        </li>
+                        <li class="mr-6 mb-2 md:mb-0">
+                            <a href="/tjanster" class="<%= activeNav === 'services' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Tjänster</a>
+                        </li>
+                        <li class="mr-6 mb-2 md:mb-0">
+                            <a href="/galleri" class="<%= activeNav === 'gallery' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Galleri</a>
+                        </li>
+                        <li>
+                            <a href="/#kontakt" class="bg-blue-600 hover:bg-blue-700 py-2 px-4 rounded-md transition">Kontakt</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <% if (activeNav==='services' && typeof activeSubNav !=='undefined' ) { %>
+            <div class="bg-blue-700">
+                <div class="container mx-auto px-4 py-2">
+                    <nav>
+                        <ul class="flex flex-wrap">
+                            <li class="mr-6 text-sm">
+                                <a href="/tjanster/" class="<%= !activeSubNav ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Översikt</a>
+                            </li>
+                            <li class="mr-6 text-sm">
+                                <a href="/tjanster/handtvatt" class="<%= activeSubNav === 'handwash' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Handtvättsprogram</a>
+                            </li>
+                            <li class="mr-6 text-sm">
+                                <a href="/tjanster/rekonditionering" class="<%= activeSubNav === 'reconditioning' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Rekonditioneringsprogram</a>
+                            </li>
+                            <li class="mr-6 text-sm">
+                                <a href="/tjanster/tillagg" class="<%= activeSubNav === 'addons' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Tilläggstjänster</a>
+                            </li>
+                            <li class="text-sm">
+                                <a href="/tjanster/erbjudanden" class="<%= activeSubNav === 'offers' ? 'border-b-2 border-white' : '' %> hover:text-blue-200 transition">Erbjudanden</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <% } %>
+    </header>
+
+    <main class="flex-grow">
