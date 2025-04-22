@@ -1,0 +1,34 @@
+# @description CI/CD-pipline för lintning och testning.
+# @file .gitlab-ci.yml
+# @author Fatima Alkashaf <fa223ns@student.lnu.se>
+# @version 1.0.0
+
+# Basimage som används för CI-pipline
+image: node:18
+
+# Pipline-steg i ordning - först lint, sen test.
+stages: 
+  - lint
+  - test
+
+# Installerar projektberoenden innan varje steg.
+before_script:
+  - npm ci
+
+# Lintar koden med ESLint, för både feature-branches och main-branch.
+lint:
+  stage: lint
+  script:
+    - npm run lint
+  only:
+    - main
+    - /^feature\/.*$/
+
+# Kör tester med npm, för både feature-branches och main-branch.
+test: 
+  stage: test
+  script:
+    - npm test
+only: 
+  - main
+  - /^feature\/.*$/

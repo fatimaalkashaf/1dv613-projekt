@@ -23,9 +23,15 @@ const { setCaptchaQuestion, verifyCaptcha } = require('../middleware/captcha.js'
  * Startsida med kontaktformulär och captcha.fråga
  */
 router.get('/', setCaptchaQuestion, (req, res) => {
+  // Kontrollerar om success parameter finns
+  const formSuccess = req.query.success === 'true'
+    ? 'Tack för ditt meddelande! Vi återkommer så snart som möjligt.'
+    : null
+
   res.render('index', {
     title: 'Ingelstad Bil- och Båtvårdcenter',
-    activeNav: 'home'
+    activeNav: 'home',
+    formSuccess
   })
 })
 

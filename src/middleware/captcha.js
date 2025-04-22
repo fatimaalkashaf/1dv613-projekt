@@ -34,16 +34,19 @@ const setCaptchaQuestion = (req, res, next) => {
   // Genererar en ny CAPTCHA-fråga
   const { question, answer } = generateMathCaptcha()
 
-  // Sparar frågan och svaret i session
-  req.session = req.session || {}
+  // Sparar svaret och frågan i session
+  if (!req.session) {
+    req.session = {}
+  }
   req.session.captchaAnswer = answer
+  req.session.captchaQuestion = question
 
   // Lägger till frågan i locals för rendering
   res.locals.captchaQuestion = question
 
   // FÖr testmiljö: Loggar svaret för att underlätta testning
-  if (process.env.NODE_ENV === 'test') {
-    console.log(`CAPTCHA Test: Fråga: "${question}", Svar: "${answer}"`)
+  if (process.env.NODE_ENV === 'development') {
+    console.log(`CAPTCHA: Fråga: "${question}", Svar: "${answer}"`)
   }
 
   next()
@@ -62,18 +65,23 @@ const verifyCaptcha = (req, res, next) => {
   const expectedAnswer = req.session && req.session.captchaAnswer
 
   // I testmiljö: validerar med gör det testbart
-  if (process.env.NODE_ENV === 'test' && captcha === 'test_captcha_answer') {
+  if (process.env.NODE_ENV === 'development' && captcha === 'test_captcha_answer') {
     // Tillåter ett speciellt test-svar för automatiserad testning
     return next()
   }
 
-  if (!captcha || captcha !== expectedAnswer) {
-    req.captchaError = 'CAPTCHA-verifiering misslyckades. Kontrollera ditt svar.'
+  // Kontrollerar om captcha är tomt eller felaktig
+  if (!captcha) {
+    req.captchaError = 'CAPTCHA-svar krävs.'
+  } else if (captcha !== expectedAnswer) {
+    req.captchaError = 'CAPTCHA-verifiering misslyckades. Försök igen.'
   }
 
-  // Rensar/nollställer svaret för att förhindra återanvändning
+  // Genererar en ny CAPTCHA-fråga för nästa försök
+  const { question, answer } = generateMathCaptcha()
   if (req.session) {
-    req.session.captchaAnswer = null
+    req.session.captchaAnswer = answer
+    req.session.captchaQuestion = question
   }
 
   next()

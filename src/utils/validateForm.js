@@ -1,5 +1,5 @@
 /**
- * Valideringsfunktioner för kontaktformulär.
+ * Valideringsfunktioner för kontaktformulär.11
  *
  * @file validateForm.js
  * @author Fatima Alkashaf <fa223ns@student.lnu.se>
@@ -34,7 +34,7 @@ function validateContactForm (formData) {
   }
 
   // E-post krävs
-  if (!formData.name || formData.name.trim() === '') {
+  if (!formData.email || formData.email.trim() === '') {
     errors.push('E-post är obligatoriskt.')
   } else if (!isValidEmail(formData.email)) {
     errors.push('E-postadressen är inte giltig.')
@@ -48,8 +48,13 @@ function validateContactForm (formData) {
   // Meddelande krävs
   if (!formData.message || formData.message.trim() === '') {
     errors.push('Meddelande är obligatoriskt.')
-  } else if (formData.message.lenght < 10) {
+  } else if (formData.message.length < 10) {
     errors.push('Meddelanded måste innehålla minst 10 tecken.')
+  }
+
+  // GDPR-godkännande krävs
+  if (!formData.gdprConsent) {
+    errors.push('Du måste godkänna vår integritetspolicy.')
   }
 
   return errors

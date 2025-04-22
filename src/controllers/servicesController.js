@@ -25,25 +25,29 @@ const getServicesOverview = async (req, res) => {
         name: 'Handtvättsprogram',
         description: 'Profwaaionell handtvätt för alla typer av fordon.',
         url: '/tjanster/handtvatt',
-        imageUrl: '/images/services/handwash.jpg'
+        imageUrl: '/images/services/handwash.jpg',
+        alt: 'Illustration av handvätt av bil med svamp och bilschampo'
       },
       {
         name: 'Rekonditioneringsprogram',
         description: 'Omfattande rekonditionering för att få ditt fordon att kännas som nytt.',
         url: '/tjanster/rekonditionering',
-        imageUrl: '/images/services/reconditioning.jpg'
+        imageUrl: '/images/services/reconditioning.jpg',
+        alt: 'Illustration av polering av bil med poleringsmaskin'
       },
       {
         name: 'Tilläggstjänster',
         description: 'Kompletterande tjänster för att anpassa din fordonstvätt/rekonditionering.',
         url: '/tjanster/tillagg',
-        imageUrl: '/images/services/addons.jpg'
+        imageUrl: '/images/services/addons.jpg',
+        alt: 'Illustration av checklista, bilnyckel och rengöringsspray för tilläggstjänster'
       },
       {
         name: 'Erbjudanden',
         description: 'Ta del av våra tidsbegränsade specialerbjudanden och kampanjer.',
         url: '/tjanster/erbjudanden',
-        imageUrl: '/images/services/offers.jpg'
+        imageUrl: '/images/services/offers.jpg',
+        alt: 'Illustration av etikett med -10%, megafon och present för erbjudanden'
       }
     ]
 

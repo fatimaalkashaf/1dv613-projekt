@@ -25,7 +25,8 @@ const processContactForm = async (req, res) => {
     const { name, email, subject, message, gdprConsent } = req.body
 
     // Validerar formuläret
-    const validationErrors = validateForm.validateContactForm(req.body)
+    const formData = { name, email, subject, message, gdprConsent }
+    const validationErrors = validateForm.validateContactForm(formData)
 
     // Kontrollerar om captcha gav ett fel
     if (req.captchaError) {
@@ -38,17 +39,8 @@ const processContactForm = async (req, res) => {
         title: 'Ingelstad Bil- och Båtvårdcenter',
         activeNav: 'home',
         formErrors: validationErrors,
-        formData: req.body
-      })
-    }
-
-    // Kontrollerar GDPR-godkännande
-    if (!gdprConsent) {
-      return res.status(400).render('inde', {
-        title: 'Ingelstad Bil- och Båtvårdcenter',
-        activeNav: 'home',
-        formErrors: ['Du måste godkänna vår integritetspolicy.'],
-        formData: req.body
+        formData: req.body,
+        captchaQuestion: req.session.captchaQuestion // Säkerställer att captcha-frågan behålls
       })
     }
 
@@ -66,7 +58,7 @@ const processContactForm = async (req, res) => {
     // E-postinnehåll
     const mailOptions = {
       from: process.env.EMAIL_FROM,
-      to: process.env.EMAIL.TO,
+      to: process.env.EMAIL_TO,
       replyTo: email,
       subject: `Kontaktformulär: ${subject}`,
       text: `
@@ -93,18 +85,28 @@ const processContactForm = async (req, res) => {
     await transporter.sendMail(mailOptions)
 
     // Visar tack-meddelande vid lyckad hantering
-    return res.render('index', {
-      title: 'Ingelstad Bil- och Båtvårdcenter',
-      activeNav: 'home',
-      formSuccess: 'Tack för ditt meddelande! Vi återkommer så snart som möjligt.'
-    })
+    return res.redirect('/?success=true#kontakt')
   } catch (error) {
     console.error('Fel vid hantering av kontaktformulär:', error)
+
+    // Specifik felhantering för e-postproblem
+    if (error.code === 'EAUTH') {
+      return res.status(500).render('index', {
+        title: 'Ingelstad Bil- och Båtvårdcenter',
+        activeNav: 'home',
+        formErrors: ['E-postservern kunde inte autentiser sig. Vänligen kontakta support.'],
+        formData: req.body,
+        captchaQuestion: req.session.captchaQuestion
+      })
+    }
+
+    // Generel felhantering
     return res.status(500).render('index', {
       title: 'Ingelstad Bil- och Båtvårdcenter',
       activeNav: 'home',
       formErrors: ['Ett tekniskt fel inträffade. Vänligen försök igen senare.'],
-      formData: req.body
+      formData: req.body,
+      captchaQuestion: req.session.captchaQuestion
     })
   }
 }
