@@ -11,6 +11,11 @@ stages:
   - lint
   - test
 
+# Cache för snabbare builds
+cache:
+  paths:
+    - node_modules/
+
 # Installerar projektberoenden innan varje steg.
 before_script:
   - npm ci
@@ -21,12 +26,14 @@ lint:
   script:
     - npm run lint
   only:
-    - branches
+    - main
+    - /^feature\/.*/
 
 # Kör tester med npm, för både feature-branches och main-branch.
 test: 
   stage: test
   script:
     - npm test
-only: 
-  - branches
+  only: 
+    - main
+    - /^feature\/.*/
