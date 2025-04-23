@@ -94,7 +94,7 @@ const processContactForm = async (req, res) => {
       return res.status(500).render('index', {
         title: 'Ingelstad Bil- och Båtvårdcenter',
         activeNav: 'home',
-        formErrors: ['E-postservern kunde inte autentiser sig. Vänligen kontakta support.'],
+        formErrors: ['E-postservern kunde inte autentisera sig. Vänligen kontakta support.'],
         formData: req.body,
         captchaQuestion: req.session.captchaQuestion
       })

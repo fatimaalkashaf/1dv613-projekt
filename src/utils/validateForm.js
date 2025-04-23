@@ -49,7 +49,7 @@ function validateContactForm (formData) {
   if (!formData.message || formData.message.trim() === '') {
     errors.push('Meddelande är obligatoriskt.')
   } else if (formData.message.length < 10) {
-    errors.push('Meddelanded måste innehålla minst 10 tecken.')
+    errors.push('Meddelandet måste innehålla minst 10 tecken.')
   }
 
   // GDPR-godkännande krävs
