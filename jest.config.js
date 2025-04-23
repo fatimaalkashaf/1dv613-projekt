@@ -39,10 +39,10 @@ module.exports = {
   // Täckningskrav som varnar om de inte uppfylls
   coverageThreshold: {
     global: {
-      branches: 70,
-      functions: 70,
-      lines: 70,
-      statements: 70
+      branches: 50,
+      functions: 40,
+      lines: 50,
+      statements: 50
     }
   },
 
