@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+<div class="bg-blue-700 text-white py-10">
+    <div class="container mx-auto px-4">
+        <h1 class="text-6xl mb-2 text-center">Våra tjänster</h1>
+        <p class="text-3xl text-center">Professionell fordonsvård och rekonditionering</p>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-12">
+    <div class="max-w-3xl mx-auto">
+        <div class="prose max-w-none mb-8">
+            <p class="text-xl mb-4 text-center">
+                På Ingelstad Bil- och Båtvårdcenter erbjuder vi ett brett utbud av tjänster för alla typer av fordon.
+                Alla våra tjänster utförs noggrant för hand av vår erfarna ägare Youssef, vilket garanterar hög kvalitet varje gång.
+            </p>
+
+            <p class="text-lg mb-6 text-center">
+                Utforska våra olika tjänstekategorier nedan och hitta den perfekta lösningen för ditt fordon.
+                Våra priser är transparenta och vi strävar alltid efter att leverera bästa möjliga resultat.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-12">
+            <% serviceCategories.forEach(category => { %>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-24 bg-gray-200 relative">
+                        <img
+                            src="<%= category.imageUrl %>"
+                            alt="<%= category.name %>"
+                            class="w-full h-full object-cover"
+                            onerror="this.src/'images/placeholder.jpg'; this.onerror=null;"
+                        >
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2"><%= category.name %></h3>
+                        <p class="text-gray-600 mb-4"><%= category.description %></p>
+                        <a
+                            href="<%= category.url %>"
+                            class="block text-center bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition"
+                        >
+                            Se tjänster
+                        </a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-100">
+            <h2 class="text-xl font-semibold mb-4">Boka dina tjänster</h2>
+            <p class="mb-4">
+                För att boka tid för en specifik tjänst,
+                kontakta oss via telefon eller skicka ett direktmeddelande på Facebook.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <a
+                    href="tel:0764094283"
+                    class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition"
+                >
+                    Ring oss: 076-409 42 83
+                </a>
+                <a
+                    href="https://www.facebook.com/IngelstadBilvardcenter"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition"
+                >
+                    Kontakta oss på Facebook
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

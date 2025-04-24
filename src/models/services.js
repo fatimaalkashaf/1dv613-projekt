@@ -31,7 +31,7 @@ const ServiceSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['handwas', 'reconditioning', 'addon'], // Tillåtna kategorier
+    enum: ['handwash', 'reconditioning', 'addon'], // Tillåtna kategorier
     required: true
   },
   prices: [{

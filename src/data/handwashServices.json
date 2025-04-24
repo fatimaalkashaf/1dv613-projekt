@@ -1,0 +1,116 @@
+[
+    {
+        "id:": "utvandig-tvatt",
+        "title": "Utvändig tvätt",
+        "icon": "🔹",
+        "description": "Detta är vårt grundläggande med effektiva tvättprogram som fokuserar helt på fordonets yttre. Programmet är särskilt lämpat för dig som regelbundet vill hålla fordonet rent från vägdamm, regnrester, vägsalt och trafiksmuts. Tvätten är skonsam med grundlig och bidrar till att bevara fordonets lack och finish.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 149kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "från 699kr"
+            }
+        ],
+        "included": [
+            "Avfettning: Löser upp olja, vägsalt och andra tuffa föroreningar från karossen.",
+            "Schamponering (vax): Tvätten sker med ett vaxschampo som både rengör och tillför glans och skydd.",
+            "Fälgrengöring: Noggrann rengöring av fälgar från bromsdamm och smuts.",
+            "Tvätt mellan dörrarna: Rengöring av dörrkarmar där smuts ofta samlas.",
+            "Vinyl utvändigt (däck): Behandling av däcksidor och utvändiga plastdetaljer för att återställa färg och skydda mot UV-strålning.",
+            "Torkning utvändigt: Mjuk torkning för att undvika vattenfläckar.",
+            "Fönsterputs (utvändigt): Rena rutor för bättre sikt och ett snyggare helhetsintryck,"
+        ]
+    },
+    {
+        "id:": "silvertvatt",
+        "title": "Silvertvätt",
+        "icon": "🔹",
+        "description": "Detta är vårt mest populära tvättprogram, anpassat för dig som vill ha en komplett rengöring både invändigt och utvändigt. Perfekt vid försäljning, efter en lång resa eller för att återställa fordonets skick. En silvertvätt är inte bara estetisk utan den bidrar också till bättre komfort och underhåll av interiören.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 299kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "från 899kr"
+            }
+        ],
+        "included": [
+            "Avfettning och schamponering (vax): Grundlig rengöring med glansförstärkning.",
+            "Fälgrengöring: Avlägsning av inbiten smuts på fälgar.",
+            "Tvätt mellan dörrarna: Inklusive trösklar och gångjärnsytor.",
+            "Dammsugning: Invändig rengöring av golv, säten och bagageutrymme.",
+            "Avdammning: Alla ytor och paneler torkas av.",
+            "Vinylbehandling: Ger ett uppfräschat utseende till instrumentpanel, lister och dörrar.",
+            "Torkning av karossen: Förhindrar vattenfläckar.",
+            "Mattvätt: Avlägsnar grus, damm och fläckar från golvmattor.",
+            "Fönsterputs: Både invändigt och utvändigt för maximal klarhet."
+        ]
+    },
+    {
+        "id:": "guldtvatt",
+        "title": "Guldtvätt",
+        "icon": "🔹",
+        "description": "Vårat mest exklusiva tvättprogram med en premiumbehandling för ditt fordon. Guldtvätten är perfekt för dig som vill ge din bil en professionell helrekonditionering utan att betala för en fullständig rekond. Utöver en komplett in- och utvändig tvätt ingår även extra moment som motortvätt, asfaltsborttagning och handvax.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 499kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "från 1199kr"
+            }
+        ],
+        "included": [
+            "Allt i silvertvätten, samt:",
+            "Asfaltsborttagning: Tar bort asfaltsprickar och vägsmuts från lacken.",
+            "Motortvätt: Yttre rengöring av motorrum (ej högtryckstvätt på känsliga delar).",
+            "Extra vinylbehandling: Förnyar plast- och gummidetaljer invändigt och utvändigt.",
+            "Handvax: Appliceras för hand och skyddar lacken i upp till flera månader. Ger en djup glans och bidrar till vattenavvisning."
+        ],
+        "recommendation:": "Rekommenderas: som säsongsbehandling eller innan försäljning."
+    },
+    {
+        "id:": "traktortvatt",
+        "title": "Traktortvätt",
+        "icon": "🚜",
+        "description": "Traktorer utsätts dagligen för lera, oljerester, jord och andra tunga föroreningar, därför kräver de en robust och effektiv rengöring. Vår traktortvätt är framtagen för att hantera större fordon med mycket smuts, utan att kompromissa med lack eller mekaniska delar. Den lämpar sig både för privata lantbrukare och företag som vill vårda sina fordon regelbundet.",
+        "prices": [
+            {
+                "vehicle": "Traktor",
+                "price": "från 1199kr"
+            }
+        ],
+        "included": [
+            "Grundlig avfettning: Löser upp jord, olja och avlagringar från kaross och hjulhus.",
+            "Högtryckstvätt: Effektiv rengöring av stora ytor, inklusive skärmar, fälgar och undersida.",
+            "Fönsterputsning: För ökad sikt och säkerhet.",
+            "Torkning: Avlägsnar vattenfläckar och förhindrar ny smuts från att fästa lika fort."
+        ],
+        "note": "Observera: Traktortvätt utförs efter bokning och priset justeras utifrån storlek och smutsnivå."
+    },
+    {
+        "id:": "battvatt",
+        "title": "Båttvätt",
+        "icon": "🚤",
+        "description": "Din båt förtjänar samma omsorg som din bil. Båttvätt är särskilt viktigt inför säsongsstart eller när båten tagits upp för vinterförvaring. Vår båttvätt är skonsam med grundlig och anpassad för att ta bort salt, alger och annan smuts som påverkar både estetik och livslängd.",
+        "prices": [
+            {
+                "vehicle": "Båt",
+                "price": "från 499kr"
+            }
+        ],
+        "included": [
+            "Avfettning: Avlägsnar smuts, oljerester och beläggningar från skrov och däck.",
+            "Schamponering (vax): För rengöring med glansbevarande effekt.",
+            "Fönsterputsning: Rengöring av alla glasytor och rutor.",
+            "Torkning: Säkert och mjukt, för att undvika vattenmärken och förhindra återkommande smuts från att fästa lika fort."
+        ],
+        "note": "Observera: Pris varierar beroende på båtens storlek, skick och tillgång till plats. Tjänsten kan anpassas efter behov."
+    }
+]
