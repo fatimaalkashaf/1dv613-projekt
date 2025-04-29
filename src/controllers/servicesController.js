@@ -29,7 +29,7 @@ const loadServicesFromJson = (category) => {
         filename = 'handwashServices.json'
         break
       case 'reconditioning':
-        filename = 'reconditioningServices.jsoon'
+        filename = 'reconditioningServices.json'
         break
       case 'addon':
         filename = 'addonServices.json'
@@ -82,28 +82,28 @@ const getServicesOverview = async (req, res) => {
         name: 'Handtvättsprogram',
         description: 'Professionell handtvätt för alla typer av fordon.',
         url: '/tjanster/handtvatt',
-        imageUrl: '/images/services/handwash.jpg',
+        imageUrl: '/images/services/handwash.webp',
         alt: 'Illustration av handvätt av bil med svamp och bilschampo'
       },
       {
         name: 'Rekonditioneringsprogram',
         description: 'Omfattande rekonditionering för att få ditt fordon att kännas som nytt.',
         url: '/tjanster/rekonditionering',
-        imageUrl: '/images/services/reconditioning.jpg',
+        imageUrl: '/images/services/reconditioning.webp',
         alt: 'Illustration av polering av bil med poleringsmaskin'
       },
       {
         name: 'Tilläggstjänster',
         description: 'Kompletterande tjänster för att anpassa din fordonstvätt/rekonditionering.',
         url: '/tjanster/tillagg',
-        imageUrl: '/images/services/addons.jpg',
+        imageUrl: '/images/services/addons.webp',
         alt: 'Illustration av checklista, bilnyckel och rengöringsspray för tilläggstjänster'
       },
       {
         name: 'Erbjudanden',
         description: 'Ta del av våra tidsbegränsade specialerbjudanden och kampanjer.',
         url: '/tjanster/erbjudanden',
-        imageUrl: '/images/services/offers.jpg',
+        imageUrl: '/images/services/offers.webp',
         alt: 'Illustration av etikett med -10%, megafon och present för erbjudanden'
       }
     ]

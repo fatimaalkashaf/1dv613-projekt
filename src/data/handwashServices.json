@@ -3,7 +3,7 @@
         "id:": "utvandig-tvatt",
         "title": "Utvändig tvätt",
         "icon": "🔹",
-        "description": "Detta är vårt grundläggande med effektiva tvättprogram som fokuserar helt på fordonets yttre. Programmet är särskilt lämpat för dig som regelbundet vill hålla fordonet rent från vägdamm, regnrester, vägsalt och trafiksmuts. Tvätten är skonsam med grundlig och bidrar till att bevara fordonets lack och finish.",
+        "description": "Detta är vårt grundläggande med effektiva tvättprogram som fokuserar helt på fordonets yttre. Programmet är särskilt lämpat för dig som regelbundet vill hålla fordonet rent från vägdamm, regnrester, vägsalt och trafiksmuts. Tvätten är skonsam men grundlig och bidrar till att bevara fordonets lack och finish.",
         "prices": [
             {
                 "vehicle": "Personbil",
@@ -55,7 +55,7 @@
         "id:": "guldtvatt",
         "title": "Guldtvätt",
         "icon": "🔹",
-        "description": "Vårat mest exklusiva tvättprogram med en premiumbehandling för ditt fordon. Guldtvätten är perfekt för dig som vill ge din bil en professionell helrekonditionering utan att betala för en fullständig rekond. Utöver en komplett in- och utvändig tvätt ingår även extra moment som motortvätt, asfaltsborttagning och handvax.",
+        "description": "Vårt mest exklusiva tvättprogram med en premiumbehandling för ditt fordon. Guldtvätten är perfekt för dig som vill ge din bil en professionell helrekonditionering utan att betala för en fullständig rekond. Utöver en komplett in- och utvändig tvätt ingår även extra moment som motortvätt, asfaltsborttagning och handvax.",
         "prices": [
             {
                 "vehicle": "Personbil",

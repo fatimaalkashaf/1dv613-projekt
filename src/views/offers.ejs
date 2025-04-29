@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+
+    <div class="bg-blue-700 text-white py-10">
+        <div class="container mx-auto px-4">
+            <h1 class="text-6xl mb-2 text-center">Erbjudanden</h1>
+            <p class="text-3xl text-center">Aktuella kampanjer och specialerbjudanden</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <% if (offers && offers.length> 0 && offers.some(offer => offer.active)) { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    <% offers.filter(offer=> offer.active).forEach(offer => { %>
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden border-2 border-blue-500">
+                            <div class="bg-blue-500 text-white p-2 text-center font-semibold">
+                                Specialerbjudanden
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-3">
+                                    <%= offer.title %>
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    <%= offer.description %>
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    Giltig t.o.m <%= new Date(offer.endDate).toLocaleDateString %>
+                                </p>
+                            </div>
+                        </div>
+                        <% }); %>
+                </div>
+                <% } else { %>
+                    <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                        <div class="text-5xl mb-4">🔍</div>
+                        <h2 class="text-3xl font-semibold mb-4">Inga erbjudanden just nu</h2>
+                        <p class="text-lg text-gray-600 mb-6">
+                            För tillfället har vi inga specialerbjudanden, men håll utkik!
+                            Vi uppdaterar regelbundet denna sida med nya kampanjer och säsongserbjudanden.
+                        </p>
+                        <p class="text-m text-gray-600">
+                            Följ oss på <a href="https://www.facebook.com/IngelstadBilvardcenter" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Facebook</a> för att vara bland de första att få veta om nya erbjudanden.
+                        </p>
+                    </div>
+                    <% } %>
+
+                        <div class="mt-12 text-center">
+                            <p class="text-gray-600 mb-4">Intresserad av våra andra tjänster?</p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <a href="/tjanster/handtvatt" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                                    Se handtvättsprogram
+                                </a>
+                                <a href="/tjanster/rekonditionering" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                                    Se rekonditioneringsprogram
+                                </a>
+                                <a href="/tjanster/tillagg" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                                    Se tilläggstjänster
+                                </a>
+                            </div>
+                        </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

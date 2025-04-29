@@ -1,0 +1,91 @@
+[
+    {
+        "id": "polering-vaxning",
+        "title": "Polering & Vaxning",
+        "icon": "✨",
+        "description": "Detta paket är perfekt för dig som vill ge fordonet en synlig uppfräschning och återställa lackens glans. Genom noggrann tvätt, polering och vaxning försvinner smuts, oxid och mindre repor, samtidigt som ett skyddande lager appliceras för att bevara resultatet.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 1499kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "från 1999kr"
+            }
+        ],
+        "included": [
+            "Avfettning: Löser upp envis smuts, vägsalt och oljerester från kaross och hjulhus.",
+            "Schamponering (vax): Skonsam men effektiv rengöring med glanshöjande vax.",
+            "Fälgrengöring: Tar bort bromsdamm och vägsmuts från fälgar.",
+            "Tvätt mellan dörrarna: Rengör gångjärn och trösklar där smuts ofta samlas.",
+            "Dammsugning & avdammning: Invändig rengöring av säten, golv och paneler.",
+            "Vinylbehandling: Förnyar och skyddar plastdetaljer invändigt och utvändigt.",
+            "Torkning utvändigt: Mjuk handtork för att undvika vattenfläckar.",
+            "Mattvätt: Rengör och fräschar upp golvmattor.",
+            "Fönsterputs: Klara rutor både in- och utvändigt.",
+            "Polering & vaxning (maskin): Ger en glänsande yta och skyddar lacken mot väder och slitage."  
+        ]
+    },
+    {
+        "id": "hel-rekonditionering",
+        "title": "Hel Rekonditionering",
+        "icon": "🌟",
+        "description": "För dig som vill ha en riktigt grundlig genomgång av hela fordonet. Hel rekond lämpar sig särskilt väl inför försäljning eller säsongsbyte, och ger ett synligt och uppfräschande lyft av fordonet. Här går vi ett steg längre med utökad behandling och motortvätt.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 2199kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "3199kr"
+            }
+        ],
+        "included": [
+            "Allt från Polering & Vaxning, samt:",
+            "Motortvätt: Säker rengöring av motorrummet, vilket förbättrar både utseende och inspektion.",
+            "Vaxning guld: Ett kraftigare och mer hållbart lackskydd som motverkar smuts och UV-skador under en längre tid."
+        ]
+    },
+    {
+        "id": "super-polering-vaxning",
+        "title": "Super Polering & Vaxning",
+        "icon": "💎",
+        "description": "Vårt mest omfattande och lyxiga paket. Här får du hela fordonet professionellt behandlat från topp till tå, allt invändigt, utvändigt och under motorhuven. Lämplig för dig som vill uppnå nyfordons-känsla eller maximera fordonets värde inför försäljning eller presentation.",
+        "prices": [
+            {
+                "vehicle": "Personbil",
+                "price": "från 3399kr"
+            },
+            {
+                "vehicle": "Husvagn",
+                "price": "från 4999kr"
+            }
+        ],
+        "included": [
+            "Allt från Hel Rekoonditionering, samt:",
+            "Klädseltvätt: Grundlig rengöring av tygklädseln som tar bort fläckar, damm och dofter.",
+            "Golvtvätt: Djupgående rengöring av golv och gummimattor för bättre hygien.",
+            "Supervaxning: Vårt mest avancerade vax med långvarigt skydd, djup glans och vattenavvisande egenskaper."
+        ]
+    },
+    {
+        "id": "ovriga-fordon",
+        "title": "Övriga fordon",
+        "icon": "🚜🚚🚤",
+        "description": "Har du en annan fordonstyp som inte finns listad? Kontakta gärna oss för att diskutera dina specifika behov. Vi hjälper dig att välja ett anpassat rekonditioneringsprogram och ger ett prisförslag för just ditt fordon.",
+        "prices": [
+            {
+                "vehicle": "Övriga fordon",
+                "price": "Pris efter överenskommelse"
+            }
+        ],
+        "included": [
+            "Anpassat program utifrån ditt fordons specifika behov.",
+            "Kontakta oss på 076-409 42 83 eller skicka ett direktmeddelande på Facebook för prisförslag och bokning."
+        ],
+        "note": "Vi tar hand om alla typer av fordon och anpassar våra rekonditioneringsprogram efter storlek, skick och önskemål."
+    }
+]
+

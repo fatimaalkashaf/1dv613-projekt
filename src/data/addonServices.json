@@ -1,0 +1,68 @@
+[
+    {
+        "id": "underspolning",
+        "title": "Underspolning",
+        "price": "från 49kr",
+        "description": "Tar bort smuts och salt under bilen - särskilt viktigt under vintertid."
+    },
+    {
+        "id": "spolarvatska",
+        "title": "Påfyllning av spolarvätska",
+        "price": "från 49kr",
+        "description": "Säkerställer god sikt i alla väderförhållanden."
+    },
+    {
+        "id": "palsborttagning",
+        "title": "Pälsborttagning",
+        "price": "från 199kr",
+        "description": "Tar effektivt bort djurhår från säten, mattor och bagageutrymmen."
+    },
+    {
+        "id": "motortvatt",
+        "title": "Motortvätt",
+        "price": "från 199kr",
+        "description": "Rengör motorutrymmet för ett rent helhetsintryck."
+    },
+    {
+        "id": "kladseltvatt",
+        "title": "Klädseltvätt",
+        "price": "från 499kr",
+        "description": "Djuprengöring av tygsäten och interiör mot fläckar och smuts."
+    },
+    {
+        "id": "golvtvatt",
+        "title": "Golvtvätt",
+        "price": "från 499kr",
+        "description": "Förnyar golvmattor och tar bort ingrodd smuts."
+    },
+    {
+        "id": "dackbyte",
+        "title": "Däckbyte",
+        "price": "från 199kr",
+        "description": "Snabb och säker montering av säsongsdäck."
+    },
+    {
+        "id": "oljebyte",
+        "title": "Oljebyte",
+        "price": "från 299kr",
+        "description": "Byte av motorolja enligt specifikation - fråga oss om rätt typ."
+    },
+    {
+        "id": "rostlagning",
+        "title": "Rostlagning",
+        "price": "Be om offert",
+        "description": "Professionell lagning av rostskador på karossen för att förhindra vidare spridning och återställa fordonets skick."
+    },
+    {
+        "id": "rostskydd",
+        "title": "Rostskydd",
+        "price": "Be om offert",
+        "description": "Skyddar mot korrosion - särskilt under vinterkörning."
+    },
+    {
+        "id": "lackering",
+        "title": "Lackering",
+        "price": "Be om offert",
+        "description": "För mindre lackskador eller en helt ny finish - offert lämnas efter inspektion av fordonet."
+    }
+]

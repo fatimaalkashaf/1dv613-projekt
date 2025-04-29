@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<div class="bg-blue-700 text-white py-10">
+    <div class="container mx-auto px-4">
+        <h1 class="text-6xl mb-2 text-center">Tilläggstjänster</h1>
+        <p class="text-3xl text-center">Komplettera din fordonstvätt eller rekond</p>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-12">
+    <div class="max-w-4xl mx-auto">
+        <div class="prose max-w-none mb-8">
+            <p class="text-xl mb-6 text-center">
+                Komplettera din tvätt eller rekond med våra extra tillval för en ännu mer komplett fordonsvård.
+                Nedan hittar du våra tilläggstjänster som kan bokas separat eller tillsammans med någon av våra andra tjänster.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-10">
+            <div class="p-6">
+                <h2 class="text-2xl font-semibold mb-6">Tilläggstjänster</h2>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-700">Tjänst</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-700">Pris</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-700">Beskrivning</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <% services.forEach(service => { %>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><%= service.title %></td>
+                                    <td class="py-3 px-4 text-blue-800 font-semibold"><%= service.price %></td>
+                                    <td class="py-3 px-4 text-gray-600"><%= service.description %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-4 border-t">
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:0764094283" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition text-sm">
+                        Ring för bokning: 076-409 42 83
+                    </a>
+                    <a href="https://www.facebook.com/IngelstadBilvardcenter" target="_blank" rel="noopener noreferrer" class="bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition text-sm">
+                        Kontakta oss på Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-yellow-50 rounded-lg border border-yellow-100 mb-10">
+            <h2 class="text-xl font-semibold mb-4 text-center">Information om tilläggstjänster</h2>
+            <ul class="space-y-3 text-gray-700">
+                <li class="flex">
+                    <span class="text-yellow-600 mr-2">🔸</span>
+                    <span>För tjänster markerade med "Be om offert" beror priset på fordonets skick och storlek.</span>
+                </li>
+                <li class="flex">
+                    <span class="text-yellow-600 mr-2">🔸</span>
+                    <span>Vissa tilläggstjänster kan kräva tidsbokning i förväg.</span>
+                </li>
+                <li class="flex">
+                    <span class="text-yellow-600 mr-2">🔸</span>
+                    <span>Kontakta gärna oss vid frågor eller för att få en personlig rekommendation om vilka tilläggstjänster som passar för just ditt fordon.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-600 mb-4">Intresserad av våra andra tjänster?</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/tjanster/handtvatt" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                    Se handtvättsprogram
+                </a>
+                <a href="/tjanster/rekonditionering" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                    Se rekonditioneringsprogram
+                </a>
+                <a href="/tjanster/erbjudanden" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                    Se erbjudanden
+                </a>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
