@@ -32,3 +32,11 @@ npm-debug.log*
 
 # Testing
 coverage/
+
+# Docker-relaterade filer
+Dockerfile.production
+docker-compose.yaml
+docker-compose.production.yaml
+.docker/
+Dockerfile
+start-server.sh

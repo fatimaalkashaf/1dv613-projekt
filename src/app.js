@@ -40,18 +40,18 @@ app.use(helmet({
   xssFilter: true
 }))
 
-// Session-middleware för att spar CAPTCHA-svar
+// Session-middleware för att spara CAPTCHA-svar
 app.use(session({
   secret: process.env.SESSION_SECRET || 'captcha-secret',
   resave: false,
   saveUninitialized: true,
-  cookie: { secure: process.env.NODE_ENV === 'production' }
+  cookie: { secure: false } // Satt till false för att fungera även på produktionsservern.
 }))
 
 // Rate limiting för att skydda mot överbelastning
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minuter
-  max: 100, // Begränsar varje IP till 100 förfrågningar per fönster
+  max: 500, // Begränsar varje IP till 500 förfrågningar per fönster
   standardHeaders: true, // Returnerar info om rate limit i headers
   legacyHeaders: false
 })
