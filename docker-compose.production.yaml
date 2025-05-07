@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    container_name: ingelstad-website-app
+    ports:
+      - "8080:8080"
+    restart: always
+    environment:
+      - PORT=8080
+      - MONGODB_URI=mongodb://mongo:27017/ingelstad
+      - NODE_ENV=production
+      - SESSION_SECRET=ett_väldigt_säkert_hemligt_värde_här
+  mongo:
+    image: mongo:latest
+    container_name: ingelstad-website-mongo
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+volumes:
+  mongodb_data:

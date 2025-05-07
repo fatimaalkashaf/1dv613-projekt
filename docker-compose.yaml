@@ -1,0 +1,30 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ingelstad-website-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+    environment:
+      - PORT=8080
+      - MONGODB_URI=mongodb://mongo:27017/ingelstad
+      - NODE_ENV=development
+    volumes:
+      - ./:/app
+      - /app/node_modules
+
+  mongo:
+    image: mongo:latest
+    container_name: ingelstad-website-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
