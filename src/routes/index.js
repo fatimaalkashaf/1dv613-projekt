@@ -44,6 +44,7 @@ router.get('/tjanster/rekonditionering', servicesController.getReconditioningSer
 router.get('/tjanster/tillagg', servicesController.getAddonServices)
 router.get('/tjanster/erbjudanden', servicesController.getOffers)
 
+// Galleri.sida
 router.get('/galleri', galleryController.getGallery)
 
 // GDPR-sida

@@ -21,9 +21,11 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-12">
+        <!-- Loopar igenom varje tjänstekategori och visar dess information-->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
             <% serviceCategories.forEach(category => { %>
                 <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <!-- Visar kategoriens bild -->
                     <div class="h-24 bg-gray-200 relative">
                         <img
                             src="<%= category.imageUrl %>"
@@ -33,6 +35,7 @@
                         >
                     </div>
                     <div class="p-4">
+                        <!-- Kategoriens namns och beskrivning -->
                         <h3 class="text-xl font-semibold mb-2"><%= category.name %></h3>
                         <p class="text-gray-600 mb-4"><%= category.description %></p>
                         <a
@@ -46,6 +49,7 @@
             <% }); %>
         </div>
 
+        <!-- Sektion för att boka tjänster -->
         <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-100">
             <h2 class="text-xl font-semibold mb-4">Boka dina tjänster</h2>
             <p class="mb-4">

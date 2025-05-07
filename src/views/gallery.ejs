@@ -1,0 +1,149 @@
+<%- include('partials/header') %>
+
+    <div class="bg-blue-700 text-white py-10">
+        <div class="container mx-auto px-4">
+            <h1 class="text-6xl mb-2 text-center">Galleri</h1>
+            <p class="text-3xl text-center">Se resultaten av vårt arbete</p>
+        </div>
+    </div>
+
+    <!-- Huvudinnehåll -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="prose max-w-none mb-8">
+                <p class="text-xl mb-6 text-center">
+                    Här kan du se exempel på vårt arbete. Vi presenterar före- och efterbilder på några av de fordon som vi har behandlat.
+                    Detta ger dig en tydlig bild av vilka resultat du kan förvänta dig när du väljer Ingelstad Bil- och Båtvårdcenter.
+                </p>
+                <p class="text-center text-blue-600 text-base mb-6">
+                    För muspekaren över en bild för att förstora den.
+                </p>
+            </div>
+
+            <!-- Gallerisektion med före- och efterbilder -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+                <% gallery.forEach(item => { %>
+                    <div class="bg-white rounded-lg shadow-md overflow-visible">
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold mb-2">
+                                <%= item.title %>
+                            </h3>
+                            <p class="text-m text-blue-600 mb-4">Tjänst: <%= item.serviceType %>
+                            </p>
+                        </div>
+
+                        <!-- Bildpar: Före och Efter -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="relative overflow-visible">
+                                <div class="bg-gray-800 text-white text-xs py-1 text-center">Före</div>
+                                <div class="image-container relative">
+                                    <img src="<%= item.beforeImage %>" alt="Före: <%= item.title %>" class="w-full h-48 object-cover gallery-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+                                </div>
+                            </div>
+                            <div class="relative overflow-visible">
+                                <div class="bg-blue-600 text-white text-xs py-1 text-center">Efter</div>
+                                <div class="image-container relative">
+                                    <img src="<%= item.afterImage %>" alt="Efter: <%= item.title %>" class="w-full h-48 object-cover gallery-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Beskrivning av arbetet-->
+                        <div class="p-4">
+                            <p class="text-gray-600 text-m">
+                                <%= item.description %>
+                            </p>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Sektion för bokning och kontakt -->
+            <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 mb-10">
+                <h2 class="text-xl font-semibold mb-4">Boka din egen behandling</h2>
+                <p class="text-gray-700 mb-6">
+                    Skulle du vilja se ditt eget fordon i vår galleri?
+                    Kontakta oss för att boka en tid för professionell tvätt eller rekonditionering. Vi garanterar ett resultat som kommer göra dig nöjd.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:0764094283" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition text-sm">
+                        Ring för bokning: 076-409 42 83
+                    </a>
+                    <a href="https://www.facebook.com/IngelstadBilvardcenter" target="_blank" rel="noopener noreferrer" class="bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition text-sm">
+                        Kontakta oss på Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS för pop-out hover-effekt som överlappar närliggande bilder -->
+     <style>
+        /* Bildcontainers */
+        .image-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Grund-styling för alla galleribilder */
+        .gallery-image {
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center center;
+            cursor: pointer;
+        }
+
+        /* Extrem hover-effekt */
+        .gallery-image.hover-active {
+            transform: scale(1.7);
+            box-shadow: 0 35px 40px -15px rgba(0, 0, 0, 0.4) 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            position: relative;
+            border: 4px solid white;
+            border-radius: 4px;
+        }
+
+        /* Mindre förstoring på mindre skärmar */
+        @media (max-width: 1200px) {
+            .gallery-image.hover-active {
+                transform: scale(1.5);
+            }
+        }
+
+        /* Ännu mindre förstoring på tablet-skärmar*/
+        @media (max-width: 992px) {
+            .gallery-image.hover-active {
+                transform: scale(1.4);
+            }
+        }
+
+        /* Minimal förstoring på små skärmar */
+        @media (max-width: 768px) {
+            .gallery-image.hover-active {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Mycket liten förstoring på mobila enheter */
+        @media (max-width: 576px) {
+            .gallery-image.hover-active {
+                transform: scale(1.2);
+                border: 3px solid white;
+                box-shadow: 0 15px 20px -10px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        /* Ser till att bilderna kan komma ut från sin container */
+        .overflow-visible {
+            overflow: visible;
+        }
+
+        /* Lägger till en liten tillfällig övergång i storlek på hover för bilder som inte har hover */
+        .image-container:hover {
+            z-index: 10;
+        }
+     </style>
+
+     <!-- Inkluderar hover-effect.js -->
+      <script src="/js/hover-effect.js"></script>
+
+    <%- include('partials/footer') %>

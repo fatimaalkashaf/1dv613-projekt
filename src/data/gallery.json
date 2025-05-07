@@ -1,0 +1,66 @@
+[
+    {
+        "id": "1",
+        "title": "Nedsmutsad pickup",
+        "description": "En pickup som använts i ett byggprojekt och var svårt nedsmutsad både in- och utvändigt.",
+        "beforeImage": "/images/gallery/pickupfore.webp",
+        "afterImage": "/images/gallery/pickupefter.webp",
+        "serviceType": "Guldtvätt"
+    },
+    {
+        "id": "2",
+        "title": "Båt inför säsongen",
+        "description": "En fritidsbåt som stått över vintern och behövde rengöras ordentligt inför sjösättning.",
+        "beforeImage": "/images/gallery/batfore.webp",
+        "afterImage": "/images/gallery/batefter.webp",
+        "serviceType": "Båttvätt"
+    },
+    {
+        "id": "3",
+        "title": "Traktor från lantbruk",
+        "description": "En rejält smutsig lantbrukstraktor som gjordes ren från lera och smuts.",
+        "beforeImage": "/images/gallery/traktorfore.webp",
+        "afterImage": "/images/gallery/traktorefter.webp",
+        "serviceType": "Traktortvätt"
+    },
+    {
+        "id": "4",
+        "title": "Klädseltvätt av bilsäten",
+        "description": "Djupgående rengöring av säten. Avlägsnade ingrodda fläckar och återställde originalfärgen.",
+        "beforeImage": "/images/gallery/kladseltvattfore.webp",
+        "afterImage": "/images/gallery/kladseltvattefter.webp",
+        "serviceType": "Klädseltvätt"
+    },
+    {
+        "id": "5",
+        "title": "Lackering av klassisk bil",
+        "description": "Omlackering av en äldre bil. Bilen förbereddes noggrant med slipning och maskering innan den fick en ny, jämn och glansig lack.",
+        "beforeImage": "/images/gallery/lackeringfore.webp",
+        "afterImage": "/images/gallery/lackeringefter.webp",
+        "serviceType": "Lackering"
+    },
+    {
+        "id": "6",
+        "title": "Rengöring av motorutrymme",
+        "description": "Noggrann rengöring av motorutrymme efter att ha varit täckt av damm och smuts som avlägsnades varsamt.",
+        "beforeImage": "/images/gallery/motortvattfore.webp",
+        "afterImage": "/images/gallery/motortvattefter.webp",
+        "serviceType": "Motortvätt"
+    },
+    {
+        "id": "7",
+        "title": "Rostlagning av skärm",
+        "description": "Rostlagning av hjulhus. Rostangrepp och skador åtgärdades, följt av noggrann lackering på området.",
+        "beforeImage": "/images/gallery/rostfore.webp",
+        "afterImage": "/images/gallery/rostefter.webp",
+        "serviceType": "Rostlagning"
+    },
+    {
+        "id": "8",
+        "title": "Invändig rengöring",
+        "description": "Noggrann invändig rengöring av en kraftigt nedsmutsad bil.",
+        "beforeImage": "/images/gallery/invandigfore.webp",
+        "afterImage": "/images/gallery/invandigefter.webp",
+        "serviceType": "Invändig tvätt"
+    }
+]

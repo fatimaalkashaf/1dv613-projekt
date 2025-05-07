@@ -8,7 +8,8 @@
 
 'use strict'
 
-const GalleryItem = require('../models/gallery.js')
+const fs = require('fs')
+const path = require('path')
 
 /**
  * Visar gallerisidan med före- och efterbilder.
@@ -18,7 +19,9 @@ const GalleryItem = require('../models/gallery.js')
  */
 const getGallery = async (req, res) => {
   try {
-    const gallery = await GalleryItem.find().lean()
+    const galleryPath = path.join(__dirname, '..', 'data', 'gallery.json')
+    const galleryData = fs.readFileSync(galleryPath, 'utf8')
+    const gallery = JSON.parse(galleryData)
 
     res.render('gallery', {
       title: 'Galleri - Ingelstad Bil- och Båtvårdcenter',

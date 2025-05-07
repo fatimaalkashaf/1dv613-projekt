@@ -2,13 +2,14 @@
 
     <div class="bg-blue-700 text-white py-10">
         <div class="container mx-auto px-4">
-            <h1 class="text-6xl mb-2 text-center">Rekonditioneringsprogram</h1>
-            <p class="text-3xl text-center">Professionell rekond för att få ditt fordon att kännas som nytt</p>
+            <h1 class="text-6xl mb-2 text-center">Rekond</h1>
+            <p class="text-3xl text-center">Professionella rekonditioneringsprogram för att få ditt fordon att kännas som nytt</p>
         </div>
     </div>
 
     <div class="container mx-auto px-4 py-12">
         <div class="max-w-4xl mx-auto">
+            <!-- Beskrivning av rekonditioneringstjänster -->
             <div class="prose max-w-none mb-8">
                 <p class="text-xl mb-6 text-center">
                     Våra rekonditioneringstjänster erbjuder en komplett uppfräschning, från lacken på utsidan till detaljerna på insidan.
@@ -16,6 +17,7 @@
                 </p>
             </div>
 
+            <!-- Loopar igneom varje tjänst och visar deras detaljer -->
             <div class="space-y-10">
                 <% services.forEach(service=> { %>
                     <div id="<%= service.id %>" class="bg-white rounded-lg shadow-md overflow-hidden">
@@ -55,6 +57,7 @@
                                             </li>
                                             <% }); %>
                                     </ul>
+                                    <!-- Om det finns en not för tjänsten, visas den -->
                                     <% if (service.note) { %>
                                         <div class="bg-gray-50 p-3 rounded-md mt-4">
                                             <p class="text-gray-700">👉 <%= service.note %>
@@ -65,6 +68,7 @@
                             </div>
                         </div>
 
+                        <!-- Bokning och kontaktalternativ -->
                         <div class="bg-gray-50 p-4 border-t">
                             <div class="flex flex-wrap gap-3">
                                 <a href="tel:0764094283" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition text-sm">
@@ -79,6 +83,7 @@
                     <% }); %>
             </div>
 
+            <!-- Länkar till andra tjänster -->
             <div class="mt-12 text-center">
                 <p class="text-gray-600 mb-4">Intresserad av våra andra tjänster?</p>
                 <div class="flex flex-wrap justify-center gap-3">

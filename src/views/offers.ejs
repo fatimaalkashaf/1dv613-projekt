@@ -9,8 +9,10 @@
 
     <div class="container mx-auto px-4 py-12">
         <div class="max-w-4xl mx-auto">
+            <!-- Kollar om det finns aktiva erbjudanden -->
             <% if (offers && offers.length> 0 && offers.some(offer => offer.active)) { %>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    <!-- Loopar igenom aktiva erbjudanden och visar dem -->
                     <% offers.filter(offer=> offer.active).forEach(offer => { %>
                         <div class="bg-white rounded-lg shadow-md overflow-hidden border-2 border-blue-500">
                             <div class="bg-blue-500 text-white p-2 text-center font-semibold">
@@ -31,6 +33,7 @@
                         <% }); %>
                 </div>
                 <% } else { %>
+                    <!-- Om inga erbjudanden är aktiva visas detta meddelande -->
                     <div class="bg-white rounded-lg shadow-md p-8 text-center">
                         <div class="text-5xl mb-4">🔍</div>
                         <h2 class="text-3xl font-semibold mb-4">Inga erbjudanden just nu</h2>
