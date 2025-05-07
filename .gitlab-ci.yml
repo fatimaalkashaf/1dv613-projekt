@@ -52,10 +52,12 @@ staging:
     - ssh-keyscan -H $PRODUCTION_HOST >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
-    - echo "Deploying to staging environment..."
+    - echo "Deploying to production environment..."
+    - mkdir -p build
+    - tar -czvf build/app.tar.gz --exclude="node_modules" --exclude=".git" .
     - ssh ubuntu@$PRODUCTION_HOST "mkdir -p /home/ubuntu/ingelstad-website"
-    - scp docker-compose.yaml docker-compose.production.yaml Dockerfile.production ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
-    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
+    - scp build/app.tar.gz ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && tar -xzvf app.tar.gz && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: staging
     url: https://cscloud7-238.lnu.se
@@ -75,9 +77,11 @@ production:
     - chmod 644 ~/.ssh/known_hosts
   script:
     - echo "Deploying to production environment..."
+    - mkdir -p build
+    - tar -czvf build/app.tar.gz --exclude="node_modules" --exclude=".git" .
     - ssh ubuntu@$PRODUCTION_HOST "mkdir -p /home/ubuntu/ingelstad-website"
-    - scp docker-compose.yaml docker-compose.production.yaml Dockerfile.production ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
-    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
+    - scp build/app.tar.gz ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && tar -xzvf app.tar.gz && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: production
     url: https://cscloud7-238.lnu.se
