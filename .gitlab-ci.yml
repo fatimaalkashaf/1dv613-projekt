@@ -10,6 +10,8 @@ image: node:18
 stages: 
   - lint
   - test
+  - staging
+  - production
 
 # Cache för snabbare builds
 cache:
@@ -37,3 +39,41 @@ test:
   only: 
     - main
     - /^feature\/.*/
+
+# Setup för SSH för deploy-stegen
+.before_script_ssh_setup: &ssh_setup
+  before_script:
+    - npm ci
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $PRODUCTION_HOST >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+# Driftsätta till staging-miljö (automatiskt vid push till main)
+staging:
+  stage: staging
+  <<: *ssh_setup
+  script:
+    - echo "Deploying to staging environment..."
+    - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
+  environment:
+    name: staging
+    url: https://cscloud7-238.lnu.se
+  only:
+    - main
+  
+# Driftsätta till produktionsmiljö (manuellt steg)
+production:
+  stage: production
+  <<: *ssh_setup
+  script:
+    - echo "Deploying to production environment..."
+    - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
+  environment:
+    name: production
+    url: https://cscloud7-238.lnu.se
+  when: manual
+  only:
+    - main
