@@ -43,7 +43,8 @@ test:
 # Setup för SSH för deploy-stegen
 .before_script_ssh_setup: &ssh_setup
   before_script:
-    - npm ci
+    - apt-get update
+    - apt-get install -y openssh-client
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
@@ -54,9 +55,13 @@ test:
 # Driftsätta till staging-miljö (automatiskt vid push till main)
 staging:
   stage: staging
+  image: docker:latest
+  services:
+    - docker:dind
   <<: *ssh_setup
   script:
     - echo "Deploying to staging environment..."
+    - apk add --no-cache openssh-client
     - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
   environment:
     name: staging
@@ -67,9 +72,13 @@ staging:
 # Driftsätta till produktionsmiljö (manuellt steg)
 production:
   stage: production
+  image: docker:latest
+  services:
+    - docker:dind
   <<: *ssh_setup
   script:
     - echo "Deploying to production environment..."
+    - apk add --no-cache openssh-client
     - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
   environment:
     name: production
