@@ -53,7 +53,9 @@ staging:
     - chmod 644 ~/.ssh/known_hosts
   script:
     - echo "Deploying to staging environment..."
-    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
+    - ssh ubuntu@$PRODUCTION_HOST "mkdir -p /home/ubuntu/ingelstad-website"
+    - scp docker-compose.yaml docker-compose.production.yaml Dockerfile.production ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: staging
     url: https://cscloud7-238.lnu.se
@@ -73,7 +75,9 @@ production:
     - chmod 644 ~/.ssh/known_hosts
   script:
     - echo "Deploying to production environment..."
-    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
+    - ssh ubuntu@$PRODUCTION_HOST "mkdir -p /home/ubuntu/ingelstad-website"
+    - scp docker-compose.yaml docker-compose.production.yaml Dockerfile.production ubuntu@$PRODUCTION_HOST:/home/ubuntu/ingelstad-website
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu/ingelstad-website && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: production
     url: https://cscloud7-238.lnu.se
