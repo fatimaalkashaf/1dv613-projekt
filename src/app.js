@@ -64,6 +64,12 @@ app.use(express.json())
 // Statisk mapp för t.ex CSS, bilder osv.
 app.use(express.static(path.join(__dirname, '..', 'public')))
 
+// Middleware för att sätta default för activeNav
+app.use((req, res, next) => {
+  res.locals.activeNav = '' // Default-värde
+  next()
+})
+
 // Konfigurerar view motorn
 app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'))

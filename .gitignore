@@ -7,9 +7,6 @@ yarn-error.log
 .env
 .env.test
 
-# Generated output
-public/css/styles.css
-
 # Build files
 dist/
 build/
