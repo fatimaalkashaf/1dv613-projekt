@@ -40,29 +40,20 @@ test:
     - main
     - /^feature\/.*/
 
-# Setup för SSH för deploy-stegen
-.before_script_ssh_setup: &ssh_setup
+# Driftsätta till staging-miljö (automatiskt vid push till main)
+staging:
+  stage: staging
   before_script:
-    - apt-get update
-    - apt-get install -y openssh-client
+    - apt-get update && apt-get install -y openssh-client
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H $PRODUCTION_HOST >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
-
-# Driftsätta till staging-miljö (automatiskt vid push till main)
-staging:
-  stage: staging
-  image: docker:latest
-  services:
-    - docker:dind
-  <<: *ssh_setup
   script:
     - echo "Deploying to staging environment..."
-    - apk add --no-cache openssh-client
-    - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: staging
     url: https://cscloud7-238.lnu.se
@@ -72,14 +63,17 @@ staging:
 # Driftsätta till produktionsmiljö (manuellt steg)
 production:
   stage: production
-  image: docker:latest
-  services:
-    - docker:dind
-  <<: *ssh_setup
+  before_script:
+    - apt-get update && apt-get install -y openssh-client
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $PRODUCTION_HOST >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
   script:
     - echo "Deploying to production environment..."
-    - apk add --no-cache openssh-client
-    - DOCKER_HOST=ssh://ubuntu@$PRODUCTION_HOST docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d
+    - ssh ubuntu@$PRODUCTION_HOST "cd /home/ubuntu && docker compose -f docker-compose.yaml -f docker-compose.production.yaml up --build -d"
   environment:
     name: production
     url: https://cscloud7-238.lnu.se
