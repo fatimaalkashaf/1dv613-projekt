@@ -6,8 +6,6 @@ COPY package*.json ./
 RUN npm install --production
 
 COPY . .
-RUN chmod +x start-server.sh
-
 ENV NODE_ENV=production
 
-CMD ["./start-server.sh"]
+CMD ["node", "src/server.js"]
